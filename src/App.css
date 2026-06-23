@@ -1,0 +1,123 @@
+/* ============================================================
+   APP LAYOUT
+   ============================================================ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  width: 100%;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---- Left Column ---- */
+.app-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.app-left__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-left__controls .tabbar {
+  flex: 1;
+}
+
+.tab-content {
+  min-height: 400px;
+}
+
+/* ---- Right Column ---- */
+.app-right {
+  min-width: 0;
+}
+
+.app-right__sticky {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tips box */
+.app-tips {
+  padding: 18px 20px;
+}
+
+.app-tips__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.app-tips__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-tips__list li {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.app-tips__list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent-1);
+  font-weight: 700;
+}
+
+.app-tips__list li strong {
+  color: var(--text-primary);
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 960px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+
+  .app-right__sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-main { padding: 16px 16px 40px; }
+}
